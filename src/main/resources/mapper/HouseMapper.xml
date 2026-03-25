@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.house.mapper.HouseMapper">
+
+<!--    批量删除ID-->
+    <delete id="deleteHouse">
+        delete from house where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--    分页查询-->
+    <select id="getHouseList" resultType="com.house.pojo.House">
+        select * from house
+        <where>
+            <if test="title != null and title != ''">
+                and title like concat('%', #{title}, '%')
+            </if>
+
+            <if test="rentType != null and rentType != ''">
+                and rent_type = #{rentType}
+            </if>
+
+            <if test="auditStatus != null">
+                and audit_status = #{auditStatus}
+            </if>
+
+            <if test="houseStatus != null">
+                and house_status = #{houseStatus}
+            </if>
+
+            <if test="rentStartTime != null">
+                and rent_start_time &gt;= #{rentStartTime}
+            </if>
+
+            <if test="rentEndTime != null">
+                and rent_end_time &lt;= #{rentEndTime}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+<!--    根据ID来查询房屋-->
+    <select id="getHouseById" resultType="com.house.pojo.House">
+        select * from house where id = #{id}
+    </select>
+
+
+    <!--    新增房屋-->
+    <insert id="addHouse">
+        insert into house (
+            title, landlord_id, province, city, district, address, adcode,
+            longitude, latitude, subway_line, subway_station, subway_distance,
+            traffic_info, rent_type, price, deposit_type, area, orientation,
+            decoration, bedroom_count, parlor_count, bathroom_count, floor,
+            total_floor, has_wifi, has_air_conditioner, has_washing_machine,
+            has_refrigerator, has_water_heater, has_bed, has_heating,
+            has_wardrobe, has_gas, has_elevator, cover_image, image_urls,
+            tags, description, audit_status, house_status, rent_start_time,
+            rent_end_time, view_count, create_time, update_time
+        )
+        values (
+                   #{title}, #{landlordId}, #{province}, #{city}, #{district}, #{address}, #{adcode},
+                   #{longitude}, #{latitude}, #{subwayLine}, #{subwayStation}, #{subwayDistance},
+                   #{trafficInfo}, #{rentType}, #{price}, #{depositType}, #{area}, #{orientation},
+                   #{decoration}, #{bedroomCount}, #{parlorCount}, #{bathroomCount}, #{floor},
+                   #{totalFloor}, #{hasWifi}, #{hasAirConditioner}, #{hasWashingMachine},
+                   #{hasRefrigerator}, #{hasWaterHeater}, #{hasBed}, #{hasHeating},
+                   #{hasWardrobe}, #{hasGas}, #{hasElevator}, #{coverImage}, #{imageUrls},
+                   #{tags}, #{description}, #{auditStatus}, #{houseStatus}, #{rentStartTime},
+                   #{rentEndTime}, 0, #{createTime}, #{updateTime}
+               )
+    </insert>
+
+<!--    修改房屋-->
+
+    <update id="updateHouse">
+        update house
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="landlordId != null">landlord_id = #{landlordId},</if>
+            <if test="province != null">province = #{province},</if>
+            <if test="city != null">city = #{city},</if>
+            <if test="district != null">district = #{district},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="adcode != null">adcode = #{adcode},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="subwayLine != null">subway_line = #{subwayLine},</if>
+            <if test="subwayStation != null">subway_station = #{subwayStation},</if>
+            <if test="subwayDistance != null">subway_distance = #{subwayDistance},</if>
+            <if test="trafficInfo != null">traffic_info = #{trafficInfo},</if>
+            <if test="rentType != null">rent_type = #{rentType},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="depositType != null">deposit_type = #{depositType},</if>
+            <if test="area != null">area = #{area},</if>
+            <if test="orientation != null">orientation = #{orientation},</if>
+            <if test="decoration != null">decoration = #{decoration},</if>
+            <if test="bedroomCount != null">bedroom_count = #{bedroomCount},</if>
+            <if test="parlorCount != null">parlor_count = #{parlorCount},</if>
+            <if test="bathroomCount != null">bathroom_count = #{bathroomCount},</if>
+            <if test="floor != null">floor = #{floor},</if>
+            <if test="totalFloor != null">total_floor = #{totalFloor},</if>
+            <if test="hasWifi != null">has_wifi = #{hasWifi},</if>
+            <if test="hasAirConditioner != null">has_air_conditioner = #{hasAirConditioner},</if>
+            <if test="hasWashingMachine != null">has_washing_machine = #{hasWashingMachine},</if>
+            <if test="hasRefrigerator != null">has_refrigerator = #{hasRefrigerator},</if>
+            <if test="hasWaterHeater != null">has_water_heater = #{hasWaterHeater},</if>
+            <if test="hasBed != null">has_bed = #{hasBed},</if>
+            <if test="hasHeating != null">has_heating = #{hasHeating},</if>
+            <if test="hasWardrobe != null">has_wardrobe = #{hasWardrobe},</if>
+            <if test="hasGas != null">has_gas = #{hasGas},</if>
+            <if test="hasElevator != null">has_elevator = #{hasElevator},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="imageUrls != null">image_urls = #{imageUrls},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="auditStatus != null">audit_status = #{auditStatus},</if>
+            <if test="houseStatus != null">house_status = #{houseStatus},</if>
+            <if test="rentStartTime != null">rent_start_time = #{rentStartTime},</if>
+            <if test="rentEndTime != null">rent_end_time = #{rentEndTime},</if>
+            <if test="viewCount != null">view_count = #{viewCount},</if>
+            update_time = #{updateTime}
+        </set>
+        where id = #{id}
+    </update>
+
+<!--    修改放的上架下架-->
+    <update id="houseOff">
+        update house set house_status = #{status}, update_time = now() where id = #{id}
+    </update>
+
+<!--    修改通过审核-->
+    <update id="houseAudit">
+        update house set audit_status = #{status}, update_time = now() where id = #{id}
+    </update>
+
+</mapper>

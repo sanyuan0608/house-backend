@@ -1,0 +1,12 @@
+# 忽略 Maven 编译产物
+target/
+
+# 忽略 IDE 文件
+.idea/
+*.iml
+
+# 忽略日志文件
+*.log
+
+# 忽略敏感配置文件
+src/main/resources/application.yml
